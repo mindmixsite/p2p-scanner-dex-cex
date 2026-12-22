@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Filters from "@/components/Filters";
 import ResultsTable from "@/components/ResultsTable";
 import StrategyModal from "@/components/StrategyModal";
+import { MindMixSign } from "@/components/MindMixSign";
 import { recalcForAmount } from "@/lib/arbitrage";
 import type { ScanResult, TradeAmount } from "@/types";
 import type { StrategyDirection } from "@/types/strategy";
@@ -320,12 +321,13 @@ export default function HomePage() {
       />
 
       <footer className="mt-auto border-t border-border py-6">
-        <div className="mx-auto w-full max-w-[1488px] px-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-text-primary font-semibold">
-          <div>
+        <div className="mx-auto w-full max-w-[1488px] px-6 flex flex-col items-center gap-3 text-center lg:grid lg:grid-cols-[1fr_auto_1fr] text-[11px] text-text-primary font-semibold">
+          <div className="lg:justify-self-start lg:text-left">
             Data: <span className="text-text-secondary">Gate.io REST v4</span> +{" "}
             <span className="text-text-secondary">DexScreener API</span>
           </div>
-          <div>
+          <MindMixSign />
+          <div className="lg:justify-self-end lg:text-right">
             DEX prices include estimated slippage. Always verify on the exchange before trading.
           </div>
         </div>
